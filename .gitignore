@@ -1,0 +1,6 @@
+# Local registry backups generated at runtime
+backups/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

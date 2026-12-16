@@ -1,0 +1,16 @@
+@echo off
+chcp 65001 >nul
+title StopWindowsUpdate
+
+:: Check for Administrator privileges; self-elevate via UAC if needed
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    exit /b
+)
+
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0StopWindowsUpdate.ps1"
+if %errorlevel% neq 0 (
+    echo.
+    pause
+)
