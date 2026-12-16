@@ -5,7 +5,7 @@
 
 ---
 
-## 为什么网上 90% 的“禁用更新脚本”在 Win11 上都会失效？
+## 前言
 
 如果你试过在 `services.msc` 里禁用 `Windows Update`，或者改了组策略，但过两天它又悄悄自己爬起来把电脑更蓝屏，原因通常是这 4 个坑：
 
@@ -14,7 +14,7 @@
 3. **开始菜单卡死在“更新并关机 / 更新并重启”**：即使停掉了更新服务，Windows 11 开始菜单电源按钮读的是 `HKLM\SOFTWARE\Microsoft\WindowsUpdate\Orchestrator\ShutdownFlyoutOptions`（值卡在 `10`）以及 `C:\ProgramData\USOPrivate\UpdateStore\store.db` 里的历史状态。
 4. **自动推送驱动导致更新蓝屏**：很多“更新必蓝屏”的元凶是 Windows Update 偷偷覆盖了不兼容的显卡 / 网卡 / 芯片组驱动。
 
-**StopWindowsUpdate** 针对这 4 个痛点做了完整闭环处理，并且在修改前会自动备份相关注册表，随时可一键恢复。
+**StopWindowsUpdate** 针对这 4 个问题做了完整处理，并且在修改前会自动备份相关注册表，随时可一键恢复。
 
 ---
 
